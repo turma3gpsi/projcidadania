@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Adicionar Perguntas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Adicionar Nova Pergunta</h1>
+        <form id="add-question-form">
+            <div class="form-group">
+                <label for="question">Pergunta:</label>
+                <input type="text" id="question" required>
+            </div>
+            <div class="form-group">
+                <label>Respostas:</label>
+                <div class="answer-group">
+                    <input type="radio" name="correct_answer" value="0" required>
+                    <input type="text" class="answer" required>
+                </div>
+                <div class="answer-group">
+                    <input type="radio" name="correct_answer" value="1">
+                    <input type="text" class="answer" required>
+                </div>
+                <div class="answer-group">
+                    <input type="radio" name="correct_answer" value="2">
+                    <input type="text" class="answer" required>
+                </div>
+                <div class="answer-group">
+                    <input type="radio" name="correct_answer" value="3">
+                    <input type="text" class="answer" required>
+                </div>
+            </div>
+            <button type="submit" class="btn">Adicionar Pergunta</button>
+        </form>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,14 +1,38 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Direito à Educação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1 id="quiz-title">Quiz: O Direito à Educação</h1>
+        </div>
+        <div class="quiz-body">
+            <h2 id="question">Carregando pergunta...</h2>
+            <div id="answer-buttons" class="btn-grid">
+                <!-- Botões de resposta serão gerados aqui -->
+            </div>
+        </div>
+        <div class="quiz-footer">
+            <button id="next-btn">Próxima</button>
+        </div>
+        <div id="results-container" class="results-container hide">
+            <h2>Seu Resultado</h2>
+            <p id="score-text">Você acertou X de Y perguntas!</p>
+            <p id="feedback-text">O direito à educação é a chave para um futuro melhor!</p>
+            <button id="restart-btn">Recomeçar</button>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>

@@ -1,1 +1,226 @@
-/* Add styles here */
+/* General styles from your existing stylesheet */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: subtle-noise-texture.png;
+
+}
+
+/* Styles for the quiz container */
+.quiz-container {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.quiz-header {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 20px 30px;
+    text-align: center;
+    border-bottom: 2px solid #002244;
+}
+
+#quiz-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.quiz-body {
+    padding: 30px;
+}
+
+#question {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.btn-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.btn {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    border: 2px solid #d1d9e6;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn:hover {
+    background-color: #e0e5ec;
+    border-color: #b8c1d1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn.correct {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.btn.wrong {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.quiz-footer {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#next-btn, #restart-btn {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(145deg, #003a75, #002b54);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.2);
+}
+
+#next-btn:hover, #restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 51, 102, 0.3);
+}
+
+.hide {
+    display: none;
+}
+
+.results-container {
+    padding: 30px;
+    text-align: center;
+}
+
+.results-container h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+#score-text {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+#feedback-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Styles for the admin page */
+.container {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #003366;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d1d9e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #003366;
+}
+
+.answer-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.answer-group input[type="radio"] {
+    margin-right: 15px;
+    accent-color: #003366;
+}
+
+.btn[type="submit"] {
+    display: block;
+    width: 100%;
+    background: linear-gradient(145deg, #003a75, #002b54);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.2);
+}
+
+.btn[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 51, 102, 0.3);
+}
