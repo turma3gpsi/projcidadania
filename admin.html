@@ -1,192 +1,275 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Conteúdo do Quiz</title>
-    <link rel="stylesheet" href="style.css"> <!-- Estilo base compartilhado -->
-    <link rel="stylesheet" href="admin-style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Estilo base compartilhado -->
+    <link rel="stylesheet" href="admin-style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
     <div class="container">
-        <header class="admin-header">
-            <div class="header-content">
-                <i class="fas fa-cogs header-icon"></i>
-                <h1>Painel de Administração</h1>
-            </div>
-            <a href="index.html" class="btn-secondary">
-                <i class="fas fa-eye"></i>
-                Ver Quiz
-            </a>
-        </header>
+      <header class="admin-header">
+        <div class="header-content">
+          <i class="fas fa-cogs header-icon"></i>
+          <h1>Painel de Administração</h1>
+        </div>
+        <a href="index.html" class="btn-secondary">
+          <i class="fas fa-eye"></i>
+          Ver Quiz
+        </a>
+      </header>
 
-        <!-- Seção de Identificação da Escola -->
-        <div class="school-id-container">
-            <h2>
+      <main class="admin-main">
+        <!-- Seção de Configurações da Instituição -->
+        <section class="dashboard-section">
+          <h2><i class="fas fa-school"></i> Configurações da Instituição</h2>
+          <div class="section-content">
+            <!-- Seção de Identificação da Escola -->
+            <div class="school-id-container">
+              <h2>
                 <i class="fas fa-school"></i>
                 Identificação da Escola
-            </h2>
-            <form id="school-logo-form">
+              </h2>
+              <form id="school-logo-form">
                 <div class="form-group">
-                    <label for="school-logo-input">Logo da Escola (imagem):</label>
-                    <input type="file" id="school-logo-input" accept="image/*">
-                    <small>Selecione uma imagem para o logo da escola.</small>
+                  <label for="school-logo-input"
+                    >Logo da Escola (imagem):</label
+                  >
+                  <input type="file" id="school-logo-input" accept="image/*" />
+                  <small>Selecione uma imagem para o logo da escola.</small>
                 </div>
                 <div class="current-logo-container">
-                    <p>Logo Atual:</p>
-                    <img id="school-logo-img" src="https://via.placeholder.com/150" alt="Logo da Escola">
+                  <p>Logo Atual:</p>
+                  <img
+                    id="school-logo-img"
+                    src="https://via.placeholder.com/150"
+                    alt="Logo da Escola"
+                  />
                 </div>
                 <button type="submit" class="btn" id="save-school-logo-btn">
-                    <i class="fas fa-save"></i>
-                    Salvar Logo da Escola
+                  <i class="fas fa-save"></i>
+                  Salvar Logo da Escola
                 </button>
-            </form>
-            <div id="school-logo-feedback-message" class="feedback"></div>
-        </div>
+              </form>
+              <div id="school-logo-feedback-message" class="feedback"></div>
+            </div>
 
-        <main class="admin-main">
-             <!-- Seção de Informações da Turma -->
+            <!-- Seção de Informações da Turma -->
             <div class="form-container" id="class-info-container">
-                <h2>
-                    <i class="fas fa-users"></i>
-                    Informações da Turma
-                </h2>
-                <form id="class-info-form">
-                    <div class="form-group">
-                        <label for="class-name-input">Nome da Turma:</label>
-                        <input type="text" id="class-name-input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="class-logo-input">Logo da Turma (imagem):</label>
-                        <input type="file" id="class-logo-input" accept="image/*">
-                        <small>Deixe em branco para manter o logo atual.</small>
-                    </div>
-                    <div class="current-logo-container">
-                        <p>Logo Atual:</p>
-                        <img id="current-logo" src="https://via.placeholder.com/100" alt="Logo Atual">
-                    </div>
-                    <button type="submit" class="btn" id="save-class-info-btn">
-                        <i class="fas fa-save"></i>
-                        Salvar Informações
-                    </button>
-                </form>
-                <div id="class-info-feedback-message" class="feedback"></div>
+              <h2>
+                <i class="fas fa-users"></i>
+                Informações da Turma
+              </h2>
+              <form id="class-info-form">
+                <div class="form-group">
+                  <label for="class-name-input">Nome da Turma:</label>
+                  <input type="text" id="class-name-input" required />
+                </div>
+                <div class="form-group">
+                  <label for="class-logo-input">Logo da Turma (imagem):</label>
+                  <input type="file" id="class-logo-input" accept="image/*" />
+                  <small>Deixe em branco para manter o logo atual.</small>
+                </div>
+                <div class="current-logo-container">
+                  <p>Logo Atual:</p>
+                  <img
+                    id="current-logo"
+                    src="https://via.placeholder.com/80"
+                    alt="Logo Atual"
+                  />
+                </div>
+                <button type="submit" class="btn" id="save-class-info-btn">
+                  <i class="fas fa-save"></i>
+                  Salvar Informações
+                </button>
+              </form>
+              <div id="class-info-feedback-message" class="feedback"></div>
             </div>
+          </div>
+        </section>
 
-            <!-- Seção de Integração com Google Forms -->
-            <div class="form-container" id="google-form-container">
-                <h2>
-                    <i class="fab fa-google-drive"></i>
-                    Integração com Google Forms
-                </h2>
-                <p>
-                    Envie os resultados do quiz para uma Planilha Google.
-                    <a href="google-form-setup.md" target="_blank">Aprenda como configurar</a>.
-                </p>
-                <form id="google-form-config-form">
-                    <div class="form-group">
-                        <label for="form-url">URL de Ação do Formulário:</label>
-                        <input type="url" id="form-url" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="student-name-entry">ID do Campo "Nome do Aluno":</label>
-                        <input type="text" id="student-name-entry" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="class-name-entry">ID do Campo "Nome da Turma":</label>
-                        <input type="text" id="class-name-entry" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="score-entry">ID do Campo "Pontuação":</label>
-                        <input type="text" id="score-entry" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="total-questions-entry">ID do Campo "Total de Perguntas":</label>
-                        <input type="text" id="total-questions-entry" required>
-                    </div>
-                    <button type="submit" class="btn" id="save-google-form-btn">
-                        <i class="fas fa-save"></i>
-                        Salvar Integração
-                    </button>
-                </form>
-                <div id="google-form-feedback-message" class="feedback"></div>
-            </div>
-
+        <!-- Seção de Gerenciamento de Conteúdo -->
+        <section class="dashboard-section">
+          <h2><i class="fas fa-edit"></i> Gerenciamento de Conteúdo</h2>
+          <div class="section-content">
             <!-- Seção de Texto Introdutório -->
             <div class="form-container" id="intro-text-container">
-                <h2>
-                    <i class="fas fa-paragraph"></i>
-                    Texto de Introdução
-                </h2>
-                <form id="intro-text-form">
-                    <div class="form-group">
-                        <textarea id="intro-text" rows="10" required></textarea>
-                    </div>
-                    <button type="submit" class="btn" id="save-intro-btn">
-                        <i class="fas fa-save"></i>
-                        Salvar Texto
-                    </button>
-                </form>
-                <div id="intro-feedback-message" class="feedback"></div>
+              <h2>
+                <i class="fas fa-paragraph"></i>
+                Texto de Introdução
+              </h2>
+              <form id="intro-text-form">
+                <div class="form-group">
+                  <textarea id="intro-text" rows="8" required></textarea>
+                </div>
+                <button type="submit" class="btn" id="save-intro-btn">
+                  <i class="fas fa-save"></i>
+                  Salvar Texto
+                </button>
+              </form>
+              <div id="intro-feedback-message" class="feedback"></div>
             </div>
 
             <!-- Seção de Adicionar Perguntas -->
             <div class="form-container" id="add-question-container">
-                <h2>
-                    <i class="fas fa-plus-circle"></i>
-                    Adicionar Nova Pergunta
-                </h2>
-                <form id="add-question-form">
-                    <div class="form-group">
-                        <label for="question">
-                            <i class="fas fa-question-circle"></i>
-                            Pergunta:
-                        </label>
-                        <input type="text" id="question" required>
+              <h2>
+                <i class="fas fa-plus-circle"></i>
+                Adicionar Nova Pergunta
+              </h2>
+              <form id="add-question-form">
+                <div class="form-group">
+                  <label for="question">
+                    <i class="fas fa-question-circle"></i>
+                    Pergunta:
+                  </label>
+                  <input type="text" id="question" required />
+                </div>
+                <div class="form-group">
+                  <label>
+                    <i class="fas fa-tasks"></i>
+                    Respostas (marque a correta):
+                  </label>
+                  <div class="answers-grid">
+                    <div class="answer-group">
+                      <input
+                        type="radio"
+                        name="correct_answer"
+                        value="0"
+                        id="answer-radio-0"
+                        required
+                      />
+                      <label for="answer-radio-0" class="radio-label"></label>
+                      <input
+                        type="text"
+                        class="answer"
+                        required
+                        placeholder="Resposta 1"
+                      />
                     </div>
-                    <div class="form-group">
-                        <label>
-                            <i class="fas fa-tasks"></i>
-                            Respostas (marque a correta):
-                        </label>
-                        <div class="answers-grid">
-                            <div class="answer-group">
-                                <input type="radio" name="correct_answer" value="0" id="answer-radio-0" required>
-                                <label for="answer-radio-0" class="radio-label"></label>
-                                <input type="text" class="answer" required placeholder="Resposta 1">
-                            </div>
-                            <div class="answer-group">
-                                <input type="radio" name="correct_answer" value="1" id="answer-radio-1">
-                                <label for="answer-radio-1" class="radio-label"></label>
-                                <input type="text" class="answer" required placeholder="Resposta 2">
-                            </div>
-                            <div class="answer-group">
-                                <input type="radio" name="correct_answer" value="2" id="answer-radio-2">
-                                <label for="answer-radio-2" class="radio-label"></label>
-                                <input type="text" class="answer" required placeholder="Resposta 3">
-                            </div>
-                            <div class="answer-group">
-                                <input type="radio" name="correct_answer" value="3" id="answer-radio-3">
-                                <label for="answer-radio-3" class="radio-label"></label>
-                                <input type="text" class="answer" required placeholder="Resposta 4">
-                            </div>
-                        </div>
+                    <div class="answer-group">
+                      <input
+                        type="radio"
+                        name="correct_answer"
+                        value="1"
+                        id="answer-radio-1"
+                      />
+                      <label for="answer-radio-1" class="radio-label"></label>
+                      <input
+                        type="text"
+                        class="answer"
+                        required
+                        placeholder="Resposta 2"
+                      />
                     </div>
-                    <button type="submit" class="btn">
-                        <i class="fas fa-plus-circle"></i>
-                        Adicionar Pergunta
-                    </button>
-                </form>
-                <div id="feedback-message" class="feedback"></div>
+                    <div class="answer-group">
+                      <input
+                        type="radio"
+                        name="correct_answer"
+                        value="2"
+                        id="answer-radio-2"
+                      />
+                      <label for="answer-radio-2" class="radio-label"></label>
+                      <input
+                        type="text"
+                        class="answer"
+                        required
+                        placeholder="Resposta 3"
+                      />
+                    </div>
+                    <div class="answer-group">
+                      <input
+                        type="radio"
+                        name="correct_answer"
+                        value="3"
+                        id="answer-radio-3"
+                      />
+                      <label for="answer-radio-3" class="radio-label"></label>
+                      <input
+                        type="text"
+                        class="answer"
+                        required
+                        placeholder="Resposta 4"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn">
+                  <i class="fas fa-plus-circle"></i>
+                  Adicionar Pergunta
+                </button>
+              </form>
+              <div id="feedback-message" class="feedback"></div>
             </div>
-        </main>
+          </div>
+        </section>
+
+        <!-- Seção de Integrações -->
+        <section class="dashboard-section">
+          <h2><i class="fas fa-plug"></i> Integrações</h2>
+          <div class="section-content">
+            <!-- Seção de Integração com Google Forms -->
+            <div class="form-container" id="google-form-container">
+              <h2>
+                <i class="fab fa-google-drive"></i>
+                Integração com Google Forms
+              </h2>
+              <p>
+                Envie os resultados do quiz para uma Planilha Google.
+                <a href="google-form-setup.md" target="_blank"
+                  >Aprenda como configurar</a
+                >.
+              </p>
+              <form id="google-form-config-form">
+                <div class="form-group">
+                  <label for="form-url">URL de Ação do Formulário:</label>
+                  <input type="url" id="form-url" required />
+                </div>
+                <div class="form-group">
+                  <label for="student-name-entry"
+                    >ID do Campo "Nome do Aluno":</label
+                  >
+                  <input type="text" id="student-name-entry" required />
+                </div>
+                <div class="form-group">
+                  <label for="class-name-entry"
+                    >ID do Campo "Nome da Turma":</label
+                  >
+                  <input type="text" id="class-name-entry" required />
+                </div>
+                <div class="form-group">
+                  <label for="score-entry">ID do Campo "Pontuação":</label>
+                  <input type="text" id="score-entry" required />
+                </div>
+                <div class="form-group">
+                  <label for="total-questions-entry"
+                    >ID do Campo "Total de Perguntas":</label
+                  >
+                  <input type="text" id="total-questions-entry" required />
+                </div>
+                <button type="submit" class="btn" id="save-google-form-btn">
+                  <i class="fas fa-save"></i>
+                  Salvar Integração
+                </button>
+              </form>
+              <div id="google-form-feedback-message" class="feedback"></div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-storage-compat.js"></script>
     <script src="admin.js"></script>
-</body>
+  </body>
 </html>
