@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Listar Perguntas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="admin-header">
+            <h1>Perguntas Cadastradas</h1>
+            <div>
+                <a href="admin.html" class="btn-secondary">Adicionar Pergunta</a>
+                <a href="index.html" class="btn-secondary">Voltar ao Quiz</a>
+            </div>
+        </header>
+        <div id="questions-list-container">
+            <!-- As perguntas serão carregadas aqui -->
+        </div>
+        <div id="loading-spinner" class="spinner-container">
+            <div class="spinner"></div>
+        </div>
+        <div id="empty-state" class="empty-state-container hide">
+            <p>Nenhuma pergunta cadastrada ainda.</p>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="list.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,31 +7,83 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="quiz-container">
-        <div class="quiz-header">
-            <h1 id="quiz-title">Quiz: O Direito à Educação</h1>
+        <!-- Tela de Introdução -->
+        <div id="intro-container" class="intro-container">
+            <div class="intro-icon-container">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2 class="intro-title">Direito à Educação</h2>
+            <p id="intro-text-display" class="intro-text">Carregando informações...</p>
+
+            <!-- Formulário de Informações do Aluno -->
+            <div class="student-info-form">
+                <div class="form-group">
+                    <label for="student-name">Seu Nome:</label>
+                    <input type="text" id="student-name" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-class">Sua Turma:</label>
+                    <input type="text" id="student-class" placeholder="Digite sua turma" required>
+                </div>
+                <p id="start-error" class="feedback error" style="display: none;"></p>
+            </div>
+
+            <button id="start-quiz-btn">
+                <i class="fas fa-play"></i> Iniciar Quiz
+            </button>
         </div>
-        <div class="quiz-body">
-            <h2 id="question">Carregando pergunta...</h2>
-            <div id="answer-buttons" class="btn-grid">
-                <!-- Botões de resposta serão gerados aqui -->
+
+        <!-- Header com Progresso (inicialmente oculto) -->
+        <div class="quiz-header hide">
+            <div class="progress-info">
+                <div id="question-counter"></div>
+                <div id="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
             </div>
         </div>
-        <div class="quiz-footer">
-            <button id="next-btn">Próxima</button>
+
+        <!-- Corpo do Quiz (inicialmente oculto) -->
+        <div class="quiz-body hide">
+            <h2 id="question">Carregando pergunta...</h2>
+            <div id="answer-buttons" class="answer-list">
+                <!-- Opções de resposta serão geradas aqui -->
+            </div>
         </div>
+
+        <!-- Rodapé do Quiz (inicialmente oculto) -->
+        <div class="quiz-footer hide">
+            <button id="next-btn" class="hide">Próxima Pergunta <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Tela de Resultados (inicialmente oculta) -->
         <div id="results-container" class="results-container hide">
-            <h2>Seu Resultado</h2>
-            <p id="score-text">Você acertou X de Y perguntas!</p>
-            <p id="feedback-text">O direito à educação é a chave para um futuro melhor!</p>
-            <button id="restart-btn">Recomeçar</button>
+            <div class="result-icon-container">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2>Quiz Finalizado!</h2>
+            <p id="score-text"></p>
+            <p id="feedback-text">A educação é a arma mais poderosa que você pode usar para mudar o mundo.</p>
+            <p id="google-form-status" class="feedback" style="display: none;"></p>
+            <button id="restart-btn">
+                <i class="fas fa-redo-alt"></i> Tentar Novamente
+            </button>
         </div>
     </div>
+
+    <footer class="class-footer">
+        <img id="class-logo" src="https://via.placeholder.com/150" alt="Logo da Turma" class="class-logo">
+        <p id="class-name" class="class-name">Nome da Turma</p>
+    </footer>
+
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-storage-compat.js"></script>
     <script src="main.js"></script>
 </body>
 </html>
